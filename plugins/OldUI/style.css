@@ -1,0 +1,353 @@
+/* Windows 98, for Wavely. A style is one file: this one. It is read after that of Wavely, whose utility classes give way to it. */
+
+:root,
+.accent-scope {
+  color-scheme: light !important;
+
+  --w98-face: #c0c0c0;
+  --w98-title: linear-gradient(90deg, #000080, #1084d0);
+  --w98-out: inset -1px -1px #0a0a0a, inset 1px 1px #fff, inset -2px -2px #808080, inset 2px 2px #dfdfdf;
+  --w98-in: inset -1px -1px #fff, inset 1px 1px #808080, inset -2px -2px #dfdfdf, inset 2px 2px #0a0a0a;
+  --w98-pressed: inset -1px -1px #fff, inset 1px 1px #0a0a0a, inset -2px -2px #dfdfdf, inset 2px 2px #808080;
+
+  /* The accent is set on the page itself by Wavely: only `!important` changes it. */
+  --color-signal: #000080 !important;
+  --color-on-signal: #fff !important;
+  --text-color-signal: #000080 !important;
+  --color-signal-hover: #1084d0;
+  --color-signal-active: #000060;
+  --color-signal-dim: #b0c4de;
+
+  --tint: #fff;
+  --color-bg: #008080;
+  --color-surface: #fff;
+  --color-solid: #c0c0c0;
+  --color-raised: #d4d0c8;
+  --color-hover: #d4d0c8;
+  --color-line: #808080;
+  --color-line-2: #808080;
+  --color-edge: #404040;
+  --color-text: #000;
+  --color-muted: #222;
+  --color-faint: #404040;
+  --color-ok: #006000;
+  --color-bad: #a00000;
+  --color-warn: #6b4200;
+
+  --glass-hi: var(--w98-face);
+  --glass-lo: var(--w98-face);
+  --glass-edge: #fff;
+  --glass-edge-2: #808080;
+  --glass-ring: #0a0a0a;
+  --glass-shadow: transparent;
+  --pop: var(--w98-face);
+  --pop-shadow: transparent;
+
+  --font-sans: Tahoma, 'MS Sans Serif', 'Microsoft Sans Serif', Arial, sans-serif;
+  --font-mono: 'Courier New', monospace;
+}
+
+*,
+*::before,
+*::after {
+  border-radius: 0 !important;
+  letter-spacing: 0 !important;
+}
+body {
+  -webkit-font-smoothing: none;
+}
+
+/* ─── The desktop, and the windows on it ─── */
+
+.backdrop {
+  background: #008080;
+}
+.backdrop::after {
+  content: none;
+}
+.glass,
+.pop,
+.toast {
+  background: var(--w98-face);
+  backdrop-filter: none;
+  box-shadow: var(--w98-out);
+}
+
+/* The page is a window of its own, between its title bar and the player. */
+[data-ui='page'] {
+  inset: 2px 0 80px;
+  background: var(--w98-face);
+  box-shadow: var(--w98-out);
+  mask-image: none;
+}
+[data-ui='title-bar'] {
+  height: 46px;
+  padding-left: 6px;
+  background: var(--w98-title);
+  box-shadow: inset 0 0 0 2px var(--w98-face), var(--w98-out);
+  color: #fff;
+}
+[data-ui='title-bar'] nav * {
+  color: #fff;
+  font-weight: 700;
+}
+[data-ui='title-bar'] > button {
+  background: #fff;
+  color: #000;
+  box-shadow: var(--w98-in);
+}
+[data-ui='sidebar'] > :first-child {
+  margin: 3px 3px 8px;
+  padding: 5px 8px;
+  background: var(--w98-title);
+  color: #fff;
+}
+[data-ui='sidebar'] > :first-child * {
+  margin: 0;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ─── Title bar buttons ─── */
+
+[data-ui='window-controls'] {
+  top: 25px;
+  right: 18px;
+  height: auto;
+  gap: 2px;
+  opacity: 1;
+}
+[data-ui='window-controls'] button {
+  width: 24px;
+  height: 22px;
+  padding: 0;
+  background: var(--w98-face);
+  box-shadow: var(--w98-out);
+}
+[data-ui='window-controls'] button:last-child {
+  margin-left: 2px;
+}
+[data-ui='window-controls'] button span {
+  width: auto;
+  height: auto;
+  background: none !important;
+  color: #000 !important;
+}
+[data-ui='window-controls'] svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 3;
+}
+
+/* ─── Controls ─── */
+
+[data-ui='button'],
+[data-ui='icon-button'] {
+  background: var(--w98-face);
+  color: #000;
+  box-shadow: var(--w98-out);
+  border: 0;
+  transition: none;
+}
+[data-ui='button'] {
+  height: 30px;
+}
+[data-ui='button'][data-variant='primary'] {
+  font-weight: 700;
+  box-shadow: 0 0 0 1px #000, var(--w98-out);
+}
+[data-ui='button'][data-variant='danger'] {
+  color: #a00000;
+}
+[data-ui='button']:active,
+[data-ui='icon-button']:active,
+[data-ui='icon-button'][aria-pressed='true'],
+[data-ui='icon-button'][aria-expanded='true'],
+[data-ui='icon-button'][aria-current],
+[data-ui='window-controls'] button:active {
+  box-shadow: var(--w98-pressed);
+}
+[data-ui='button']:disabled,
+[data-ui='icon-button']:disabled {
+  opacity: 1;
+  color: #808080;
+  text-shadow: 1px 1px #fff;
+}
+:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+
+input:not([type='range']),
+textarea {
+  background: #fff;
+  border-color: transparent !important;
+  box-shadow: var(--w98-in);
+  color: #000;
+}
+/* A search field: the frame goes around its icon too. */
+label:has(> svg + input) {
+  border-color: transparent !important;
+  background: #fff padding-box;
+  box-shadow: var(--w98-in);
+}
+label > svg + input:not([type='range']) {
+  box-shadow: none;
+}
+
+/* A switch is a box to tick. */
+[data-ui='toggle'] {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  background: #fff !important;
+  box-shadow: var(--w98-in);
+}
+[data-ui='toggle'] > span {
+  display: none;
+}
+[data-ui='toggle'][aria-checked='true']::after,
+[role='checkbox'][aria-checked='true']::before {
+  content: '';
+  position: absolute;
+  left: 6px;
+  top: 2px;
+  width: 6px;
+  height: 11px;
+  border: solid #000;
+  border-width: 0 2.5px 2.5px 0;
+  rotate: 42deg;
+}
+[role='checkbox'] {
+  width: 18px;
+  height: 18px;
+  border: 0;
+  background: #fff !important;
+  box-shadow: var(--w98-in);
+}
+[role='checkbox'] svg {
+  display: none;
+}
+
+/* Choices in a row are tabs. */
+[role='radiogroup'] > [role='radio'] {
+  background: var(--w98-face);
+  border-color: transparent;
+  box-shadow: var(--w98-out);
+}
+[role='radiogroup'] > [role='radio'][aria-checked='true'] {
+  background: #dfdfdf;
+  box-shadow: var(--w98-pressed);
+}
+
+.rail {
+  background: linear-gradient(#808080, #808080) center / 100% 4px no-repeat;
+}
+.rail::-webkit-slider-runnable-track,
+.rail:enabled:hover::-webkit-slider-runnable-track {
+  background-image: linear-gradient(var(--color-signal), var(--color-signal));
+}
+.rail::-webkit-slider-thumb,
+.rail:enabled:hover::-webkit-slider-thumb {
+  width: 11px;
+  height: 20px;
+  border-radius: 0;
+  margin-top: 2px;
+  background: var(--w98-face);
+  box-shadow: var(--w98-out);
+}
+
+/* ─── Lists and cards ─── */
+
+[data-ui='nav-link'] {
+  height: 28px;
+  background: none;
+  box-shadow: none;
+  color: #000;
+  transition: none;
+}
+[data-ui='nav-link']:hover,
+[data-ui='nav-link'][aria-current],
+[data-menu] button:hover,
+[data-menu] button:focus,
+.toast button:hover {
+  background: #000080;
+  color: #fff;
+}
+:is([data-ui='nav-link']:hover, [data-ui='nav-link'][aria-current], [data-menu] button:hover, [data-menu] button:focus) * {
+  color: #fff;
+}
+.card {
+  border: 0;
+  background: #fff;
+  box-shadow: var(--w98-in);
+}
+.halftone {
+  background: var(--w98-title);
+}
+.halftone::before {
+  content: none;
+}
+
+/* ─── Dialogs ─── */
+
+[data-ui='modal'] > :first-child {
+  margin: 3px;
+  padding: 3px 4px 3px 8px;
+  background: var(--w98-title);
+  color: #fff;
+}
+[data-ui='modal'] > :first-child h2 {
+  font-size: 13px;
+  font-weight: 700;
+}
+[data-ui='modal'] > :first-child button {
+  width: 20px;
+  height: 18px;
+  background: var(--w98-face);
+  box-shadow: var(--w98-out);
+  color: #000;
+}
+[data-layer] {
+  background: none;
+  backdrop-filter: none;
+}
+
+/* ─── Scroll bars ─── */
+
+::-webkit-scrollbar {
+  width: 17px;
+  height: 17px;
+}
+::-webkit-scrollbar-track,
+.page-scroll::-webkit-scrollbar-track {
+  margin: 0;
+  background: repeating-conic-gradient(#fff 0 25%, #c0c0c0 0 50%) 0 0 / 2px 2px;
+}
+::-webkit-scrollbar-thumb,
+::-webkit-scrollbar-thumb:hover {
+  border: 0;
+  border-radius: 0;
+  background: var(--w98-face);
+  background-clip: border-box;
+  box-shadow: var(--w98-out);
+}
+.fade-y {
+  mask-image: none;
+}
+
+/* ─── The big player: black, like a full-screen program ─── */
+
+[data-ui='big-player'] {
+  --color-text: #fff;
+  --color-muted: #dfdfdf;
+  --color-faint: #c0c0c0;
+  --color-signal: #1084d0 !important;
+  --text-color-signal: #6cb8f0 !important;
+  background: #000;
+}
+/* Its dots are drawn on white with the light theme. */
+[data-theme='light'] [data-ui='big-player'] canvas {
+  display: none;
+}

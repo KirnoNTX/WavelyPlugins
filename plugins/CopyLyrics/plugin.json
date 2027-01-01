@@ -1,0 +1,8 @@
+{
+  "name": "CopyLyrics",
+  "description": "Copy the lyrics of any track, with or without their times.",
+  "version": "1.0.0",
+  "author": "KirnoNTX",
+  "wavely": "1.3.8",
+  "permissions": ["lyrics"]
+}

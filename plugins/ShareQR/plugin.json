@@ -1,0 +1,8 @@
+{
+  "name": "ShareQR",
+  "description": "Share a track with a QR code: whoever scans it opens it on their phone.",
+  "version": "1.0.0",
+  "author": "KirnoNTX",
+  "wavely": "1.3.8",
+  "permissions": []
+}

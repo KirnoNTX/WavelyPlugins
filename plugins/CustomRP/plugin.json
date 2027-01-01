@@ -1,0 +1,8 @@
+{
+  "name": "CustomRP",
+  "description": "Your Discord card, entirely your way: name, lines, pictures, time, buttons, and what it shows in pause.",
+  "version": "1.0.0",
+  "author": "KirnoNTX",
+  "wavely": "1.3.8",
+  "permissions": ["discord"]
+}
