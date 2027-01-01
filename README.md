@@ -2,7 +2,9 @@
 
 # Wavely plugins
 
-<a href="https://github.com/new?template_owner=KirnoNTX&amp;template_name=WavelyPlugins&amp;name=WavelyPlugins&amp;visibility=public"><img src="WavelyConfig/images/button.png" alt="Create my own plugin" height="44"></a>
+<a href="https://github.com/KirnoNTX/WavelyPlugins/fork"><img src="WavelyConfig/images/button.png" alt="Create my own plugin" height="44"></a>
+
+Your fork comes with the plugins of this repository. You can delete them from it without any problem: nothing depends on them, and the originals stay here.
 
 [Wavely](https://wavely.art) is a music player for Windows: Tidal, YouTube and your own files in one app, with synced lyrics, and Waves to listen together.
 
@@ -46,7 +48,7 @@ plugins/
     icon.svg      or icon.png, square, 48 KB at most
 ```
 
-**1.** Press [**Create my own plugin**](https://github.com/new?template_owner=KirnoNTX&template_name=WavelyPlugins&name=WavelyPlugins&visibility=public): GitHub makes you a copy of the Wavely repository. In `plugins`, delete the plugins that came with it, or keep one to start from. `README.md` and `WavelyConfig` are the same in every repository: nothing to change in them.
+**1.** Press [**Create my own plugin**](https://github.com/KirnoNTX/WavelyPlugins/fork): GitHub offers you a fork of this repository, press **Create fork**. The plugins in `plugins` come with it: delete them safely, or keep one to start from. `README.md` and `WavelyConfig` are the same in every repository: nothing to change in them.
 
 **2.** Describe your plugin in `plugins/MyPlugin/plugin.json`:
 
