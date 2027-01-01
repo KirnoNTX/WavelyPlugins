@@ -264,6 +264,7 @@ export type Part =
   | 'Root'
   | 'MenuHeader'
   | 'MenuSeparator'
+  | 'MenuSearch'
   | 'Icon'
   | 'Key'
   | 'MenuItem'
