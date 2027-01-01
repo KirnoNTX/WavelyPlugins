@@ -62,7 +62,7 @@ Please don't look for a way around it.
 
 ## Changing the app
 
-**To find the name of something**, press **Ctrl+K** and run **Inspect the interface**. Point at anything: Wavely shows its names, and a click copies one.
+**To find the name of something**, turn on **Developer tools** in **Settings › About**, then press **Ctrl+K** and run **Inspect the interface**. Point at anything: Wavely shows its names, and a click copies one.
 
 There are three ways, from the strongest to the simplest.
 
@@ -184,7 +184,7 @@ Your `style.css` is read after Wavely's and wins over its utility classes. A plu
 ## Debugging
 
 - Add your folder in **Plugins**: it reloads each time you save, and errors show under its name.
-- **Ctrl+K › Open the console** shows your `console.log`, and lets you look at the page. It is there as soon as you have added a folder.
+- **Ctrl+K › Open the console** shows your `console.log`, and lets you look at the page. It is there as soon as you have added a folder, or turned on **Developer tools** in **Settings › About**.
 
 ## Limits
 
